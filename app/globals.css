@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff4f6;
+  --foreground: #1e0f14;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Segoe UI", sans-serif;
+}
+
+.love-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 94, 136, 0.3), transparent 38%),
+    radial-gradient(circle at 82% 80%, rgba(239, 68, 68, 0.24), transparent 40%),
+    linear-gradient(130deg, #ffe5ec 0%, #ffd6df 35%, #fff2f5 100%);
+}
+
+.love-card {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 520px);
+  border-radius: 28px;
+  padding: 2rem 1.25rem 2.5rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 111, 145, 0.25);
+  box-shadow: 0 26px 60px rgba(185, 25, 64, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.love-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ab244f;
+}
+
+.love-title {
+  margin: 0.55rem 0 1.6rem;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 0.95;
+  font-weight: 900;
+  color: #6d112f;
+}
+
+.clicker-card {
+  max-width: 470px;
+  overflow: visible;
+}
+
+.game-layout {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(320px, 470px) minmax(280px, 390px);
+  align-items: start;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.shop-side {
+  width: min(92vw, 390px);
+  padding-bottom: 1.6rem;
+}
+
+.counter-label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8a1b3d;
+  font-weight: 700;
+}
+
+.counter-value {
+  margin: 0.35rem 0 0;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #5f0b2a;
+}
+
+.multiplier-value {
+  margin: 0.35rem 0 1.25rem;
+  font-weight: 700;
+  color: #ab244f;
+}
+
+.shuyang-button {
+  position: relative;
+  z-index: 2;
+  border: none;
+  border-radius: 999px;
+  padding: 0.92rem 2.1rem;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(160deg, #ff456f 0%, #ff1f4d 45%, #ca0734 100%);
+  box-shadow: 0 16px 34px rgba(170, 4, 45, 0.34);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.shuyang-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 18px 34px rgba(170, 4, 45, 0.42);
+}
+
+.shuyang-button:active {
+  transform: scale(0.97);
+}
+
+.shuyang-button.is-pulsing {
+  animation: buttonPulse 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.counter-planet {
+  position: relative;
+  width: min(90%, 320px);
+  margin: 0 auto;
+  padding: 1.15rem 0;
+}
+
+.counter-person {
+  margin: 0.5rem auto 0;
+  width: fit-content;
+  min-width: 86px;
+}
+
+.counter-avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 3px solid rgba(206, 34, 85, 0.35);
+  box-shadow: 0 12px 26px rgba(128, 11, 44, 0.25);
+}
+
+.counter-avatar.is-hidden {
+  display: none;
+}
+
+.avatar-fallback {
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(206, 34, 85, 0.35);
+  color: #7c1437;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  padding: 0.62rem 0.9rem;
+}
+
+.shop-title {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1;
+  color: #65112d;
+  font-weight: 900;
+}
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.shop-item {
+  border: 1px solid rgba(158, 16, 56, 0.18);
+  border-radius: 18px;
+  text-align: left;
+  padding: 0.9rem 0.95rem;
+  background: rgba(255, 255, 255, 0.78);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.shop-item.can-buy {
+  cursor: pointer;
+}
+
+.shop-item.can-buy:hover {
+  transform: translateY(-1px);
+  border-color: rgba(203, 26, 76, 0.52);
+  box-shadow: 0 10px 24px rgba(176, 17, 65, 0.16);
+}
+
+.shop-item.cannot-buy {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.item-title {
+  display: block;
+  font-size: 1.06rem;
+  font-weight: 900;
+  text-transform: lowercase;
+  color: #61112d;
+}
+
+.item-description {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.86rem;
+  color: #93264b;
+}
+
+.item-meta {
+  display: block;
+  margin-top: 0.38rem;
+  font-size: 0.8rem;
+  color: #af3e66;
+  font-weight: 700;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 690px;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: spinOrbit 10s linear infinite;
+  z-index: 1;
+}
+
+.orbit-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 1.5rem;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 5px 7px rgba(158, 17, 66, 0.22));
+}
+
+.orbit-heart-1 {
+  transform: translate(-50%, -50%) translateY(-245px);
+}
+
+.orbit-heart-2 {
+  transform: translate(-50%, -50%) translateX(338px);
+}
+
+.orbit-heart-3 {
+  transform: translate(-50%, -50%) translateY(245px);
+}
+
+.orbit-heart-4 {
+  transform: translate(-50%, -50%) translateX(-338px);
+}
+
+.burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.burst-item {
+  position: fixed;
+  left: 0;
+  top: 0;
+  font-size: 1.9rem;
+  will-change: transform, opacity;
+  transform: translate(-50%, -50%);
+  animation: floatBurst 1.45s ease-out forwards;
+  user-select: none;
+  text-shadow: 0 6px 10px rgba(0, 0, 0, 0.12);
+}
+
+.burst-item.blush {
+  font-size: 1.85rem;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 42vmin;
+  height: 42vmin;
+  border-radius: 999px;
+  filter: blur(30px);
+  opacity: 0.5;
+  z-index: 1;
+  animation: drift 10s ease-in-out infinite;
+}
+
+.glow-orb-left {
+  left: -8vmin;
+  top: 14vmin;
+  background: rgba(255, 77, 121, 0.44);
+}
+
+.glow-orb-right {
+  right: -10vmin;
+  bottom: 8vmin;
+  background: rgba(255, 138, 164, 0.42);
+  animation-delay: 1.8s;
+}
+
+@keyframes buttonPulse {
+  0% {
+    transform: scale(1);
+    filter: saturate(1);
+  }
+  35% {
+    transform: scale(1.14);
+    filter: saturate(1.24);
+  }
+  100% {
+    transform: scale(1);
+    filter: saturate(1);
+  }
+}
+
+@keyframes floatBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(var(--spin))
+      scale(1.35);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-16px) translateX(10px);
+  }
+}
+
+@keyframes spinOrbit {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .love-page {
+    padding: 1rem;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .love-card {
+    padding: 1.8rem 1rem 2rem;
+  }
+
+  .orbit-heart {
+    font-size: 1.3rem;
+  }
+
+  .orbit-ring {
+    width: 480px;
+    height: 360px;
+  }
+
+  .orbit-heart-1 {
+    transform: translate(-50%, -50%) translateY(-173px);
+  }
+
+  .orbit-heart-2 {
+    transform: translate(-50%, -50%) translateX(225px);
+  }
+
+  .orbit-heart-3 {
+    transform: translate(-50%, -50%) translateY(173px);
+  }
+
+  .orbit-heart-4 {
+    transform: translate(-50%, -50%) translateX(-225px);
+  }
+
+  .burst-item {
+    font-size: 1.55rem;
+  }
+}
